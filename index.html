@@ -80,6 +80,7 @@
     <a href="#screener" data-nav="screener" class="pb-3 text-sm">Screener</a>
     <a href="#deep" data-nav="deep" class="pb-3 text-sm">Deep Dive</a>
     <a href="#wagn" data-nav="wagn" class="pb-3 text-sm">WAGN</a>
+    <a href="#reits" data-nav="reits" class="pb-3 text-sm">REITs</a>
   </nav>
 
   <section id="view-home">
@@ -180,6 +181,10 @@
 
   <section id="view-wagn" hidden>
     <div id="wagnBody"></div>
+  </section>
+
+  <section id="view-reits" hidden>
+    <div id="reitBody"></div>
   </section>
 
   <section id="view-deep" hidden>
@@ -2357,6 +2362,242 @@ async function wagnShow() {
   }
 }
 
+// ---- REITs tab ------------------------------------------------------------------------
+let reitPage = null, reitQ = {}, reitYr = {}, reitBusy = false, reitRi = 4, reitSort = {k: 'off', d: 1}, reitCmp = null, reitCmpKey = '';
+const REIT_CARDS = [
+  {s: '^FNER', n: 'FTSE Nareit All Equity REITs'},
+  {s: 'VNQ', n: 'Vanguard Real Estate ETF (VNQ)'},
+  {s: 'USRT', n: 'iShares Core US REIT ETF (USRT)'},
+  {s: 'SCHH', n: 'Schwab US REIT ETF (SCHH)'}
+];
+const REIT_RANGES = [RANGES[3], RANGES[4], RANGES[5]];
+async function reitQuotes(syms) {
+  const out = {};
+  if (cfg.worker) {
+    for (let i = 0; i < syms.length; i += 30) {
+      const part = syms.slice(i, i + 30);
+      try {
+        const d = await getJSON(cfg.worker.replace(/\/+$/, '') + '/?symbols=' + encodeURIComponent(part.join(',')), 25000);
+        part.forEach(s => { const q = d[s]; if (q && typeof q.price === 'number') out[s] = q; });
+      } catch (e) {}
+    }
+  }
+  await Promise.all(syms.filter(s => !out[s]).map(async s => { try { out[s] = await viaYahoo(s); } catch (e) {} }));
+  return out;
+}
+async function reitShow() {
+  reitRender();
+  if (!reitPage) { try { reitPage = await (await fetch('reits.json?v=' + Date.now())).json(); } catch (e) { reitPage = {}; } reitRender(); }
+  if (reitBusy || Object.keys(reitQ).length) { reitLoadCmp(); return; }
+  reitBusy = true;
+  const syms = REIT_CARDS.map(c => c.s).concat(['^TNX'], ((reitPage || {}).reits || []).map(r => r.s));
+  reitQ = await reitQuotes(syms);
+  reitBusy = false; reitRender();
+  reitLoadCmp();
+  await Promise.all(REIT_CARDS.map(async c => {
+    try { const d = await fetchChartData(c.s, RANGES[3]); if (d.bars.length > 20) reitYr[c.s] = {base: d.bars[0].close, hi: Math.max(...d.bars.map(b => Math.max(b.high || 0, b.close || 0)))}; } catch (e) {}
+  }));
+  reitRender();
+}
+async function reitLoadCmp() {
+  const R = REIT_RANGES[reitRi - 3], key = R.range;
+  if (reitCmpKey === key && reitCmp) return;
+  reitCmpKey = key; reitCmp = null; reitDrawCmp();
+  let c = null;
+  try {
+    const [a, b] = await Promise.all([fetchChartData('VNQ', R), fetchChartData('SPY', R)]);
+    c = {a: a.bars, b: b.bars};
+  } catch (e) { c = {err: true}; }
+  if (reitCmpKey !== key) return;
+  reitCmp = c; reitDrawCmp();
+}
+function reitCard(c) {
+  const k = reitQ[c.s], y = reitYr[c.s];
+  const card = el('div', 'rounded-lg border border-slate-800 bg-[#151b22] p-4');
+  card.appendChild(el('div', 'text-xs text-slate-400', c.n));
+  card.appendChild(el('div', 'num text-xl font-medium text-white mt-1', k ? money(k.price, c.s.startsWith('^') ? '' : 'USD') : '—'));
+  const day = k && k.prev ? (k.price / k.prev - 1) * 100 : null;
+  const yr = k && y ? (k.price / y.base - 1) * 100 : null;
+  card.appendChild(statRow('Day', day === null ? '—' : pct(day), day === null ? '' : tone(day)));
+  card.appendChild(statRow('1 year (price)', yr === null ? '—' : pct(yr), yr === null ? '' : tone(yr)));
+  const hi = Math.max(k && k.hi ? k.hi : 0, y ? y.hi : 0, k ? k.price : 0) || null;
+  card.appendChild(statRow('Off 52-wk high', hi && k ? pct((k.price / hi - 1) * 100) : '—', 'text-slate-300'));
+  if (!c.s.startsWith('^')) {
+    const dy = k && nz(k.dy) !== null ? k.dy : null;
+    card.appendChild(statRow('Dividend yield', dy === null ? '—' : dy.toFixed(2) + '%', 'text-slate-300'));
+  }
+  return card;
+}
+function reitSpreadCard() {
+  const v = reitQ.VNQ, t = reitQ['^TNX'];
+  const card = el('div', 'rounded-lg border border-slate-800 bg-[#151b22] p-4');
+  card.appendChild(el('div', 'text-xs text-slate-400', 'REIT yield minus 10-year Treasury'));
+  const dy = v && nz(v.dy) !== null ? v.dy : null, ty = t ? t.price : null;
+  card.appendChild(el('div', 'num text-xl font-medium text-white mt-1', dy !== null && ty !== null ? bpText((dy - ty) * 100) : '—'));
+  card.appendChild(statRow('VNQ yield', dy === null ? '—' : dy.toFixed(2) + '%', 'text-slate-300'));
+  card.appendChild(statRow('10-year yield', ty === null ? '—' : ty.toFixed(2) + '%', 'text-slate-300'));
+  return card;
+}
+function reitDrawCmp() {
+  const box = $('reitCmp'); if (!box) return;
+  box.textContent = '';
+  const fail = msg => box.appendChild(el('div', 'text-sm text-slate-400 py-10 text-center', msg));
+  if (!reitCmp) { fail('Loading chart…'); return; }
+  if (reitCmp.err || !reitCmp.a.length || !reitCmp.b.length) { fail('Chart data could not be loaded.'); return; }
+  const C = themeColors(), t0 = Math.max(reitCmp.a[0].time, reitCmp.b[0].time);
+  const norm = bars => { const s = bars.filter(b => b.time >= t0); const base = s.length ? s[0].close : 1; return s.map(b => [b.time, (b.close / base - 1) * 100]); };
+  const A = norm(reitCmp.a), B = norm(reitCmp.b);
+  if (A.length < 2 || B.length < 2) { fail('Chart data could not be loaded.'); return; }
+  const W = 860, H = 300, L = 52, R = 84, T = 12, Bm = 28, ns = 'http://www.w3.org/2000/svg';
+  const all = A.concat(B).map(p => p[1]);
+  let lo = Math.min(0, ...all), hi = Math.max(0, ...all); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const t1 = Math.max(A[A.length - 1][0], B[B.length - 1][0]);
+  const X = t => L + (t - t0) / ((t1 - t0) || 1) * (W - L - R), Y = v => T + (hi - v) / (hi - lo) * (H - T - Bm);
+  const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'w-full h-auto'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Price change of the Vanguard Real Estate ETF versus the S&P 500');
+  const mk = (tag, a, txt) => { const e = document.createElementNS(ns, tag); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; };
+  const step = [5, 10, 20, 25, 50, 100, 200, 500].find(s => (hi - lo) / s <= 6) || 1000;
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+    mk('line', {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: v === 0 ? C.text : C.gridLine, 'stroke-width': v === 0 ? 1 : 0.6});
+    mk('text', {x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: C.text}, (v > 0 ? '+' : '') + v + '%');
+  }
+  const years = (t1 - t0) / 86400 / 365, seen = {};
+  const every = years > 12 ? 5 : years > 6 ? 2 : 1;
+  A.forEach(p => {
+    const d = new Date(p[0] * 1000), yr = d.getUTCFullYear(), mo = d.getUTCMonth();
+    const key = years > 2 ? yr : yr * 12 + mo;
+    if (seen[key]) return; seen[key] = 1;
+    if (years > 2 ? yr % every : mo % 2) return;
+    const x = X(p[0]); if (x < L + 15 || x > W - R - 10) return;
+    mk('text', {x, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: C.text}, years > 2 ? String(yr) : d.toLocaleDateString('en-US', {month: 'short', timeZone: 'UTC'}));
+  });
+  const cA = '#0ea5e9', cB = '#f59e0b';
+  const line = (pts, color) => mk('polyline', {points: pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' '), fill: 'none', stroke: color, 'stroke-width': 2});
+  line(B, cB); line(A, cA);
+  const la = A[A.length - 1], lb = B[B.length - 1];
+  let ya = Y(la[1]) + 4, yb = Y(lb[1]) + 4;
+  if (Math.abs(ya - yb) < 14) { if (ya <= yb) yb = ya + 14; else ya = yb + 14; }
+  const f = v => (v >= 0 ? '+' : '') + v.toFixed(0) + '%';
+  mk('text', {x: W - R + 6, y: ya, 'font-size': 12, fill: cA, 'font-weight': 600}, f(la[1]) + ' VNQ');
+  mk('text', {x: W - R + 6, y: yb, 'font-size': 12, fill: cB, 'font-weight': 600}, f(lb[1]) + ' S&P');
+  box.appendChild(svg);
+  const leg = el('div', 'flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400 mt-1');
+  [[cA, 'REITs (VNQ)'], [cB, 'S&P 500 (SPY)']].forEach(([c, t]) => { const s = el('span', 'flex items-center gap-1'); const sw = el('span', 'inline-block w-3 h-0.5'); sw.style.background = c; s.appendChild(sw); s.appendChild(document.createTextNode(t)); leg.appendChild(s); });
+  leg.appendChild(el('span', '', 'Price change; dividends not included'));
+  box.appendChild(leg);
+}
+function reitRows() {
+  return ((reitPage || {}).reits || []).map(r => {
+    const k = reitQ[r.s] || null;
+    const price = k ? k.price : null;
+    const off = k && k.hi ? (price / Math.max(k.hi, price) - 1) * 100 : null;
+    const dr = k && nz(k.dr) !== null ? k.dr : null;
+    const dy = dr !== null && price ? dr / price * 100 : (k && nz(k.dy) !== null ? k.dy : null);
+    return {r, k, price, off, dy, pf: price && r.f ? price / r.f : null, pay: dr !== null && r.f ? dr / r.f * 100 : null};
+  });
+}
+function reitTable(box) {
+  const rows = reitRows();
+  const cols = [['s', 'REIT', x => x.r.s], ['price', 'Price', x => x.price], ['off', 'Off 52-wk high', x => x.off], ['dy', 'Dividend yield', x => x.dy], ['f', '2026 FFO / share', x => x.r.f], ['pf', 'Price / FFO', x => x.pf], ['pay', 'Payout of FFO', x => x.pay]];
+  const get = cols.find(c => c[0] === reitSort.k)[2];
+  rows.sort((a, b) => { const va = get(a), vb = get(b); if ((va == null) !== (vb == null)) return va == null ? 1 : -1; if (va == null) return 0; return reitSort.d * (typeof va === 'string' ? va.localeCompare(vb) : va - vb); });
+  const w = el('div', 'overflow-x-auto rounded-lg border border-slate-800 mb-3');
+  const t = el('table', 'w-full text-sm min-w-[56rem]');
+  const th = el('thead', 'text-slate-400 text-xs'); const hr = el('tr');
+  cols.forEach((c, i) => {
+    const h = el('th', 'px-3 py-2 font-medium align-bottom whitespace-nowrap ' + (i === 0 ? 'text-left sticky left-0 z-10 bg-[#0f1419] border-r border-slate-800' : 'text-right'));
+    const on = reitSort.k === c[0];
+    const b = el('button', 'hover:text-white' + (on ? ' text-white' : ''), c[1] + (on ? (reitSort.d > 0 ? ' ▲' : ' ▼') : ''));
+    b.type = 'button';
+    b.addEventListener('click', () => { if (reitSort.k === c[0]) reitSort.d = -reitSort.d; else reitSort = {k: c[0], d: ['s', 'off', 'pf', 'pay'].includes(c[0]) ? 1 : -1}; reitRender(); });
+    h.setAttribute('aria-sort', on ? (reitSort.d > 0 ? 'ascending' : 'descending') : 'none');
+    h.appendChild(b); hr.appendChild(h);
+  });
+  hr.appendChild(el('th', 'px-3 py-2 font-medium align-bottom text-left', 'Why it is on the list'));
+  th.appendChild(hr); t.appendChild(th);
+  const tb = el('tbody');
+  rows.forEach(x => {
+    const tr = el('tr', 'border-t border-slate-800 align-top');
+    const c0 = el('td', 'px-3 py-2 text-left sticky left-0 z-10 bg-[#0f1419] border-r border-slate-800 min-w-[11rem]');
+    const a = el('a', 'font-medium text-sky-400 hover:underline', x.r.s); a.href = '#charts/' + x.r.s; c0.appendChild(a);
+    c0.appendChild(el('div', 'text-slate-300', x.r.n)); c0.appendChild(el('div', 'text-xs text-slate-500', x.r.sec));
+    tr.appendChild(c0);
+    const num = (txt, cls) => { const td = el('td', 'px-3 py-2 text-right whitespace-nowrap ' + (cls || 'text-slate-200')); td.appendChild(el('div', 'num', txt)); tr.appendChild(td); return td; };
+    num(x.price !== null ? '$' + x.price.toFixed(2) : '—');
+    num(x.off !== null ? pct(x.off) : '—', x.off === null ? 'text-slate-600' : x.off <= -20 ? 'text-red-400' : x.off <= -10 ? 'text-amber-400' : 'text-slate-200');
+    num(x.dy !== null ? x.dy.toFixed(2) + '%' : '—');
+    const tf = num('$' + x.r.f.toFixed(2)); tf.appendChild(el('div', 'text-xs text-slate-500', x.r.m));
+    num(x.pf !== null ? x.pf.toFixed(1) + 'x' : '—');
+    num(x.pay !== null ? x.pay.toFixed(0) + '%' : '—', x.pay === null ? 'text-slate-600' : x.pay > 90 ? 'text-red-400' : x.pay > 80 ? 'text-amber-400' : 'text-slate-200');
+    tr.appendChild(el('td', 'px-3 py-2 text-left text-slate-300 min-w-[18rem] max-w-[26rem]', x.r.why + (x.r.fnote ? ' FFO figure: ' + x.r.fnote : '')));
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); w.appendChild(t); box.appendChild(w);
+}
+function reitBars(box) {
+  const rows = reitRows().filter(x => x.off !== null).sort((a, b) => a.off - b.off);
+  if (!rows.length) { box.appendChild(el('div', 'text-sm text-slate-400', 'Appears once prices load.')); return; }
+  const C = themeColors(), W = 860, rowH = 22, L = 64, R = 60, T = 6, H = T + rows.length * rowH + 6, ns = 'http://www.w3.org/2000/svg';
+  const min = Math.min(-5, ...rows.map(x => x.off));
+  const X = v => L + (v / min) * (W - L - R);
+  const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'w-full h-auto'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'How far each REIT trades below its 52-week high');
+  const mk = (tag, a, txt) => { const e = document.createElementNS(ns, tag); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; };
+  rows.forEach((x, i) => {
+    const y = T + i * rowH;
+    mk('text', {x: L - 8, y: y + 15, 'text-anchor': 'end', 'font-size': 12, fill: C.ink}, x.r.s);
+    const c = x.off <= -20 ? C.down : x.off <= -10 ? '#d97706' : '#94a3b8';
+    mk('rect', {x: L, y: y + 4, width: Math.max(1, X(x.off) - L), height: rowH - 8, fill: c, rx: 2});
+    mk('text', {x: X(x.off) + 6, y: y + 15, 'font-size': 11, fill: C.text}, x.off.toFixed(1) + '%');
+  });
+  box.appendChild(svg);
+}
+function reitRender() {
+  const body = $('reitBody'); if (!body) return;
+  body.textContent = '';
+  const P = reitPage || {};
+  body.appendChild(el('h2', 'text-3xl font-semibold text-white mb-4', 'REITs' + (P.updated ? ' (Last Update ' + P.updated + ')' : '')));
+  const cards = el('div', 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6');
+  REIT_CARDS.forEach(c => cards.appendChild(reitCard(c))); cards.appendChild(reitSpreadCard());
+  body.appendChild(cards);
+  const sc = wSection('REITs versus the S&P 500');
+  const rb = el('div', 'flex gap-1 mb-2');
+  REIT_RANGES.forEach((R, i) => { const b = el('button', 'text-xs px-2.5 py-1 rounded border ' + (reitRi - 3 === i ? 'bg-sky-600 text-white border-sky-600' : 'border-slate-700 text-slate-300 hover:bg-slate-800'), R.label); b.type = 'button'; b.addEventListener('click', () => { reitRi = 3 + i; reitRender(); reitLoadCmp(); }); rb.appendChild(b); });
+  sc.appendChild(rb);
+  const cmp = el('div', 'rounded-lg border border-slate-800 bg-[#151b22] p-3'); cmp.id = 'reitCmp'; sc.appendChild(cmp);
+  body.appendChild(sc); reitDrawCmp();
+  if (!P.reits) { body.appendChild(el('div', 'text-sm text-slate-400', 'Loading…')); return; }
+  const sb = wSection('Top 20: distance from 52-week high'); reitBars(sb); body.appendChild(sb);
+  const st = wSection('20 high-quality REITs'); reitTable(st);
+  st.appendChild(el('div', 'text-xs text-slate-500', 'FFO is each company’s 2026 guidance midpoint from its Q3 report, using the measure it guides to (shown under the figure). Price, 52-week high and dividend are live from Yahoo Finance.'));
+  body.appendChild(st);
+  const ss = wSection('How REITs are doing');
+  const ul = el('ul', 'list-disc pl-5 space-y-2 text-sm text-slate-300'); P.state.forEach(x => ul.appendChild(el('li', '', x))); ss.appendChild(ul);
+  ss.appendChild(el('div', 'rounded-lg border border-slate-700 p-4 mt-4 text-sm text-slate-200', P.selloff));
+  body.appendChild(ss);
+  const si = wSection('Benchmark index');
+  const ic = el('div', 'rounded-lg border border-slate-800 p-4 text-sm');
+  ic.appendChild(el('div', 'text-white font-medium mb-1', P.index.name));
+  ic.appendChild(el('p', 'text-slate-300 mb-3', P.index.why));
+  const fl = el('div', 'divide-y divide-slate-800');
+  P.index.funds.forEach(f => { const r = el('div', 'grid sm:grid-cols-[4rem_14rem_1fr] gap-x-3 py-2'); r.appendChild(el('div', 'font-medium text-white', f[0])); r.appendChild(el('div', 'text-slate-300', f[1])); r.appendChild(el('div', 'text-slate-400', 'Tracks ' + f[2])); fl.appendChild(r); });
+  ic.appendChild(fl); si.appendChild(ic); body.appendChild(si);
+  const sm = wSection('Key REIT metrics');
+  const ml = el('div', 'rounded-lg border border-slate-800 divide-y divide-slate-800');
+  P.metrics.forEach(m => {
+    const r = el('div', 'p-4 text-sm');
+    r.appendChild(el('div', 'text-white font-medium mb-1', m.k));
+    r.appendChild(el('p', 'text-slate-300', m.d));
+    const p2 = el('p', 'text-slate-300 mt-1'); p2.appendChild(el('span', 'text-slate-500', 'Why it matters: ')); p2.appendChild(document.createTextNode(m.why)); r.appendChild(p2);
+    const p3 = el('p', 'text-slate-300 mt-1'); p3.appendChild(el('span', 'text-slate-500', 'Rule of thumb: ')); p3.appendChild(document.createTextNode(m.rule)); r.appendChild(p3);
+    ml.appendChild(r);
+  });
+  sm.appendChild(ml); body.appendChild(sm);
+  const sk = wSection('Checklist: good assets that sold off');
+  const ol = el('ol', 'list-decimal pl-5 space-y-2 text-sm text-slate-300'); P.checklist.forEach(x => ol.appendChild(el('li', '', x))); sk.appendChild(ol); body.appendChild(sk);
+  const sr = wSection('Sources'); sr.appendChild(wLinks(P.sources)); body.appendChild(sr);
+}
+
 // ---- Deep Dive (shares, buybacks, SBC from SEC filings) --------------------------------
 const DEEP_SYMS = ['DECK','NKE','PYPL','KSPI','ADSK','CPRT','PRKA','RIVN','BLDR','LULU','KMB','GOOGL','PEP'];
 let deepStatic = null, deepSym = null, deepBuilt = false;
@@ -2802,14 +3043,14 @@ function renderCape() {
 }
 function show() {
   const h = location.hash;
-  const v = h.startsWith('#charts') ? 'charts' : h === '#watchlist' ? 'watchlist' : h === "#gurus" ? "gurus" : h === "#semper" ? "semper" : h === "#pabrai" ? "pabrai" : h === "#bloggers" ? "bloggers" : h === "#screener" ? "screener" : h.startsWith('#deep') ? "deep" : h === "#wagn" ? "wagn" : 'home';
-  ["home", "watchlist", "charts", "gurus", "semper", "pabrai", "bloggers", "screener", "deep", "wagn"].forEach(n => { $('view-' + n).hidden = v !== n; });
+  const v = h.startsWith('#charts') ? 'charts' : h === '#watchlist' ? 'watchlist' : h === "#gurus" ? "gurus" : h === "#semper" ? "semper" : h === "#pabrai" ? "pabrai" : h === "#bloggers" ? "bloggers" : h === "#screener" ? "screener" : h.startsWith('#deep') ? "deep" : h === "#wagn" ? "wagn" : h === "#reits" ? "reits" : 'home';
+  ["home", "watchlist", "charts", "gurus", "semper", "pabrai", "bloggers", "screener", "deep", "wagn", "reits"].forEach(n => { $('view-' + n).hidden = v !== n; });
   document.querySelectorAll('[data-nav]').forEach(a => {
     const on = a.dataset.nav === v;
     a.className = 'pb-3 text-sm border-b-2 -mb-px ' + (on ? 'text-white border-sky-500' : 'text-slate-400 border-transparent hover:text-slate-200');
     on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   });
-  document.title = {home: 'Markets', watchlist: 'Watchlist | Markets', charts: 'Charts | Markets', gurus: "Gurus | Markets", semper: "Semper | Markets", pabrai: "Dhandho | Markets", bloggers: "Bloggers | Markets", screener: "Screener | Markets", deep: "Deep Dive | Markets", wagn: "WAGN | Markets"}[v];
+  document.title = {home: 'Markets', watchlist: 'Watchlist | Markets', charts: 'Charts | Markets', gurus: "Gurus | Markets", semper: "Semper | Markets", pabrai: "Dhandho | Markets", bloggers: "Bloggers | Markets", screener: "Screener | Markets", deep: "Deep Dive | Markets", wagn: "WAGN | Markets", reits: "REITs | Markets"}[v];
   if (v === 'charts') chartsRoute();
   if (v === "gurus") gurusShow();
   if (v === "semper") semperShow();
@@ -2818,6 +3059,7 @@ function show() {
   if (v === "screener") screenerShow();
   if (v === "deep") deepShow();
   if (v === "wagn") wagnShow();
+  if (v === "reits") reitShow();
 }
 window.addEventListener('hashchange', show);
 

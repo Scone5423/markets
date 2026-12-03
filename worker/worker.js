@@ -1625,7 +1625,10 @@ export default {
         cur: m.currency || q.currency,
         pe: num(q.trailingPE),
         hi: num(q.fiftyTwoWeekHigh) ?? num(m.fiftyTwoWeekHigh),
-        lo: num(q.fiftyTwoWeekLow) ?? num(m.fiftyTwoWeekLow)
+        lo: num(q.fiftyTwoWeekLow) ?? num(m.fiftyTwoWeekLow),
+        dr: num(q.dividendRate) ?? num(q.trailingAnnualDividendRate),
+        dy: num(q.dividendYield) ?? (num(q.trailingAnnualDividendYield) !== null ? q.trailingAnnualDividendYield * 100 : null),
+        mc: num(q.marketCap)
       };
     });
 

@@ -1,0 +1,81 @@
+{
+  "updated": "12/2/2026",
+  "index": {
+    "name": "FTSE Nareit All Equity REITs Index",
+    "why": "The industry's main benchmark, run by FTSE Russell for Nareit (the REIT trade group). It holds every US equity REIT that owns property, weighted by market value, so it is the broadest and most-quoted measure of how REITs are doing. Nareit's monthly reports, sector returns and dividend-yield figures all use it.",
+    "funds": [
+      ["VNQ", "Vanguard Real Estate ETF", "MSCI US IMI Real Estate 25/50. Largest and most liquid REIT fund; also holds a few non-REIT real estate companies."],
+      ["USRT", "iShares Core US REIT ETF", "FTSE Nareit Equity REITs. Closest low-cost fund to the Nareit benchmark family."],
+      ["SCHH", "Schwab US REIT ETF", "Dow Jones Equity All REIT Capped. Low cost; caps the weight of the biggest REITs."]
+    ]
+  },
+  "state": [
+    "REITs are up in 2026, not down. The FTSE Nareit All Equity REITs Index returned 13.0% year to date through October, ahead of the Russell 1000 at 11.5%.",
+    "The index was up 17.7% at the end of July. August (-2.7%) and September (-5.7%) gave some back as Treasury yields rose; the 10-year ended September at 5.27%. October recovered 4.7% as the 10-year eased to 4.91%.",
+    "Leaders year to date through October: lodging/resorts +55.2%, specialty +31.9%, data centers +30.5%.",
+    "Laggards: mortgage REITs -16.3% (commercial lenders -30.9%); cell towers, hit by DISH defaulting on its tower leases; timberland; and apartments, still working through a large supply wave.",
+    "Operations are healthy. REIT net operating income grew 7% year over year in the third quarter. In the second quarter, 83% of REIT debt was unsecured and the implied cap rate was 5.7%.",
+    "Valuations have narrowed but are not stretched. The median REIT traded 8.7% below its estimated net asset value at the end of June, versus 19.3% below at the end of March.",
+    "Private buyers keep paying more than the stock market. Nine listed REIT takeovers worth $67.2 billion were announced in the first half of 2026, including AvalonBay and Equity Residential merging into Vivmark Residential (VMRK) and Public Storage buying National Storage Affiliates.",
+    "The equity REIT index yielded 3.77% at the end of October, against 1.04% for the S&P 500."
+  ],
+  "selloff": "The sell-off is in specific sectors, not REITs as a whole. Look for quality where the price has fallen for reasons that may pass: towers (one tenant's defaults), apartments and single-family rentals (temporary oversupply), self storage (slow housing turnover) and long-lease net-lease REITs (higher interest rates).",
+  "reits": [
+    {"s": "PLD", "n": "Prologis", "sec": "Industrial / logistics", "m": "Core FFO", "f": 6.27, "why": "World's largest warehouse owner; Q3 cash same-store NOI +5.9%; weighted debt cost 3.3% with 7.6-year term; buying SEGRO."},
+    {"s": "EGP", "n": "EastGroup Properties", "sec": "Industrial (Sunbelt)", "m": "FFO", "f": 9.65, "why": "187 straight quarterly dividends, raised 12.9% in Q3; FFO per share has beaten the prior-year quarter for over a decade."},
+    {"s": "EQIX", "n": "Equinix", "sec": "Data centers", "m": "AFFO", "f": 43.91, "why": "Largest interconnection-focused data center REIT; record Q3 bookings; raised 2026 guidance three times."},
+    {"s": "DLR", "n": "Digital Realty", "sec": "Data centers", "m": "Core FFO", "f": 8.33, "why": "Calls itself the world's largest carrier-neutral data center platform; record $2.5B leasing backlog; Q3 core FFO +11%."},
+    {"s": "WELL", "n": "Welltower", "sec": "Senior housing / health care", "m": "Normalized FFO", "f": 6.50, "why": "Senior housing NOI growing over 20% on aging demographics; net debt only 3.0x EBITDA."},
+    {"s": "O", "n": "Realty Income", "sec": "Net lease", "m": "AFFO", "f": 4.455, "why": "\"The Monthly Dividend Company\"; huge diversified tenant base; AFFO guidance raised three times in 2026."},
+    {"s": "NNN", "n": "NNN REIT", "sec": "Net lease (retail)", "m": "Core FFO", "f": 3.52, "why": "37 consecutive years of dividend increases; 99.2% occupied; 68% AFFO payout."},
+    {"s": "ADC", "n": "Agree Realty", "sec": "Net lease (retail)", "m": "AFFO", "f": 4.585, "why": "Retail net leases to large national chains; 99.8% leased; about $2.0B of liquidity."},
+    {"s": "PSA", "n": "Public Storage", "sec": "Self storage", "m": "Core FFO", "f": 17.00, "why": "Largest storage owner and best-known brand; bought National Storage Affiliates; fundamentals turning from stable to recovering."},
+    {"s": "EXR", "n": "Extra Space Storage", "sec": "Self storage", "m": "Core FFO", "f": 8.45, "why": "Core FFO per share more than doubled 2016–2025; Q3 same-store NOI +4.6%; finished its buyback program."},
+    {"s": "SPG", "n": "Simon Property Group", "sec": "Malls / outlets", "m": "Real estate FFO", "f": 13.35, "why": "Owns the top malls and Premium Outlets; 96.5% occupied; raised the dividend again. Expects about $0.30 per share of higher interest cost in 2027."},
+    {"s": "REG", "n": "Regency Centers", "sec": "Grocery-anchored centers", "m": "Nareit FFO", "f": 4.87, "why": "Grocery-anchored centers in wealthy suburbs; 97.0% leased; net debt 4.9x EBITDA; dividend raised 6%."},
+    {"s": "FRT", "n": "Federal Realty", "sec": "Shopping centers / mixed use", "m": "Core FFO", "f": 7.56, "why": "Longest record of annual dividend increases of any REIT; coastal, high-income locations; 2026 core FFO growth above 7%."},
+    {"s": "AMT", "n": "American Tower", "sec": "Cell towers / data centers", "m": "AFFO", "f": 11.10, "why": "Largest tower owner worldwide plus CoreSite data centers. Beaten down by DISH lease defaults and flat AFFO since 2024; management expects growth to improve from 2027."},
+    {"s": "VMRK", "n": "Vivmark Residential", "sec": "Apartments (coastal)", "m": "Core FFO", "f": 4.09, "fnote": "Nine months actual plus Q4 guidance midpoint; merger closed Aug 17, 2026, so the year mixes legacy AvalonBay and the combined company.", "why": "AvalonBay and Equity Residential merged in August 2026; high-barrier coastal markets with falling new supply; $185M of expected gross merger savings."},
+    {"s": "MAA", "n": "Mid-America Apartment", "sec": "Apartments (Sunbelt)", "m": "Core FFO", "f": 8.49, "why": "131 straight quarterly dividends; Sunbelt markets hit by oversupply, so 2026 FFO is down slightly. A recovery case."},
+    {"s": "ESS", "n": "Essex Property Trust", "sec": "Apartments (West Coast)", "m": "Core FFO", "f": 16.16, "why": "California and Seattle apartments; Northern California leading rent growth; little new supply in its markets."},
+    {"s": "INVH", "n": "Invitation Homes", "sec": "Single-family rentals", "m": "Core FFO", "f": 1.96, "why": "Largest single-family rental landlord; 90% of debt fixed or swapped; buying back stock. Growth has slowed."},
+    {"s": "ELS", "n": "Equity LifeStyle Properties", "sec": "Manufactured homes / RV", "m": "Normalized FFO", "f": 3.18, "why": "Land-lease communities with very low turnover; core manufactured-home rent growth about 5–6% a year."},
+    {"s": "VICI", "n": "VICI Properties", "sec": "Casinos / experiential", "m": "AFFO", "f": 2.475, "why": "Owns Caesars Palace and other Las Vegas Strip casinos on very long leases; ninth straight annual dividend raise. Took a $458M credit-loss charge tied to Caesars in Q3."}
+  ],
+  "metrics": [
+    {"k": "FFO (funds from operations)", "d": "Net income plus real estate depreciation and amortization, minus gains (plus losses) on property sales and impairments. Defined by Nareit.", "why": "Buildings usually hold their value, so GAAP depreciation makes REIT earnings look smaller than the cash they produce. FFO is the REIT version of earnings per share.", "rule": "Compare FFO per share growth year over year. Mid-single-digit growth is solid for a mature REIT."},
+    {"k": "Core / normalized FFO", "d": "FFO with one-time items taken out (merger costs, debt payoff fees, legal settlements). Each company defines it slightly differently.", "why": "This is the figure management guides to and analysts forecast.", "rule": "Read the reconciliation in the earnings release to see what was excluded."},
+    {"k": "AFFO (adjusted FFO)", "d": "FFO minus recurring capital spending needed to keep the properties competitive (roofs, parking lots, tenant improvements, leasing commissions) and minus straight-line rent adjustments.", "why": "The closest measure of cash available to pay dividends. Towers, data centers and net-lease REITs report AFFO as their main figure.", "rule": "Not standardized. Compare a REIT's AFFO against its own history more than against peers."},
+    {"k": "P/FFO (or P/AFFO)", "d": "Share price divided by FFO (or AFFO) per share. The REIT version of the P/E ratio.", "why": "The main quick valuation check. Its inverse, the FFO yield, can be compared with bond yields.", "rule": "Compare with the REIT's own 5- and 10-year average and with sector peers. Fast growers (data centers, industrial) earn high multiples (20x–30x); slow growers (net lease, malls) trade lower (10x–15x)."},
+    {"k": "Dividend yield", "d": "Annual dividend divided by share price.", "why": "REITs must pay out at least 90% of taxable income, so dividends are a large part of the return.", "rule": "A yield far above sector peers usually means the market expects a cut. Check the payout ratio before trusting it."},
+    {"k": "Payout ratio", "d": "Dividend per share divided by AFFO (or FFO) per share.", "why": "Shows how safe the dividend is and how much cash is left to reinvest.", "rule": "Under about 80% of AFFO is comfortable; above 90% leaves little cushion."},
+    {"k": "NAV and premium/discount to NAV", "d": "Net asset value: what the properties would sell for at private-market cap rates, minus debt, per share. Analysts estimate it.", "why": "The most direct test of buying assets on sale. A REIT at a 20% discount lets you buy its buildings for 80 cents on the dollar.", "rule": "Discounts tend to close through recovery, buybacks or takeovers. Persistent discounts can also mean the market doubts the NAV estimate."},
+    {"k": "Implied cap rate", "d": "The property yield (NOI divided by value) implied by the REIT's stock price and debt.", "why": "Lets you compare the stock with what buyers pay for similar buildings privately.", "rule": "If the implied cap rate is well above private-market cap rates for similar property, the stock is cheap relative to its assets."},
+    {"k": "NOI and same-store NOI growth", "d": "Net operating income: rent and other property revenue minus property operating costs, before interest and corporate overhead. Same-store compares only properties owned in both periods.", "why": "Shows organic growth from the existing portfolio, separate from acquisitions.", "rule": "Positive and steady is good. Watch whether rent increases on new and renewing leases (leasing spreads) are rising or falling."},
+    {"k": "Occupancy", "d": "Share of space or units leased or occupied.", "why": "Higher occupancy gives landlords pricing power.", "rule": "Know the sector's normal: about 95%+ for apartments and industrial, about 99% for net lease, lower for offices and hotels."},
+    {"k": "Net debt / EBITDA", "d": "Debt minus cash, divided by annual earnings before interest, taxes, depreciation and amortization.", "why": "The main leverage measure. Over-borrowed REITs were the ones that cut dividends in 2009 and 2020.", "rule": "About 5x–6x is typical for strong REITs; under 5x is conservative; above 7x is a warning."},
+    {"k": "Debt structure", "d": "Share of debt that is fixed-rate and unsecured, the weighted average interest rate, and years to maturity.", "why": "Long, fixed-rate, unsecured debt protects earnings when rates rise and keeps flexibility in a downturn.", "rule": "Look for mostly fixed-rate debt, an average maturity of 5+ years, no large maturity wall soon, and an investment-grade credit rating."},
+    {"k": "Spread to the 10-year Treasury", "d": "REIT dividend yield (or FFO yield) minus the 10-year Treasury yield.", "why": "Rising bond yields raise REITs' cost of capital and make their dividends less attractive, which is why REITs fall when rates jump.", "rule": "A wide spread versus history points to cheap REITs relative to bonds."}
+  ],
+  "checklist": [
+    "Price is well below its 52-week high, and P/FFO is below the REIT's own long-run average.",
+    "FFO or AFFO per share is still flat or growing; the drop is in the price, not the business.",
+    "Dividend is covered: payout under about 80% of AFFO, and no recent cut.",
+    "Balance sheet: net debt under about 6x EBITDA, mostly fixed-rate unsecured debt, no large near-term maturities.",
+    "Trading at a discount to NAV, ideally with buybacks or private-market sales confirming the value.",
+    "The cause of the sell-off is temporary (oversupply, one tenant, interest rates) rather than structural (shrinking demand, as with older office buildings)."
+  ],
+  "sources": [
+    ["Nareit: REITs rebounded in October, leading broader equities (Nov 9, 2026)", "https://www.reit.com/news/blog/market-commentary/reits-rebounded-october-leading-broader-equities"],
+    ["Nareit: REITs continue to outperform through July (Aug 5, 2026)", "https://www.reit.com/news/blog/market-commentary/reits-continue-outperform-broader-markets-through-july-led"],
+    ["Nareit: Q3 2026 REIT Industry Tracker news (Nov 17, 2026)", "https://www.reit.com/news/blog/media/new-data-show-strong-noi-and-record-high-occupancy-publicly-traded-reits"],
+    ["Nareit: REIT Industry Tracker Q2 2026", "https://reit.com/data-research/reit-market-data/nareit-t-tracker-quarterly-operating-performance-series"],
+    ["Nareit: REITs raised $20 billion in Q2 2026 (M&A)", "https://www.reit.com/news/blog/market-commentary/reits-raised-20-billion-capital-offerings-2026-q2"],
+    ["S&P Global: REITs favoring ATM offerings (NAV discount at Q2-end)", "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/08/reits-increasingly-favoring-at-the-market-offerings-when-issuing-equity"],
+    ["S&P Global: US REIT M&A ramp-up extends into 2026", "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/4/us-reit-m-a-activity-ramp-up-extends-into-early-months-of-2026-100690452"],
+    ["Goodwin: Trends in REIT M&A (2024–2026 YTD)", "https://www.goodwinlaw.com/en/insights/publications/2026/11/alerts-realestate-ma-trends-in-reit-2024-2026-ytd"],
+    ["Vivmark Residential Q3 2026 results", "https://www.sec.gov/Archives/edgar/data/0000906107/000119312526448699/vmrk-ex99_1.htm"],
+    ["247 Wall St: American Tower or Crown Castle?", "https://247wallst.com/investing/2026/07/29/american-tower-or-crown-castle-wall-streets-clear-pick-between-beaten-down-tower-reits/"],
+    ["Bisnow: Multifamily REITs expect NOI shrinkage in 2026", "https://www.bisnow.com/news/national/multifamily/multifamily-reits-expect-noi-shrinkage-2026-cling-demand-recovery-hopes-133147"]
+  ]
+}
