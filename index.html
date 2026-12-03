@@ -87,7 +87,7 @@
       <h2 class="text-3xl font-semibold text-white">Market snapshot</h2>
       <p id="homeDate" class="text-sm text-slate-400 mt-1"></p>
     </div>
-    <div id="indices" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8"></div>
+    <div id="indices" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-8"></div>
     <div class="grid lg:grid-cols-3 gap-4">
       <div class="rounded-lg border border-slate-800 bg-[#151b22] p-4">
         <h3 class="font-medium text-white">Below Target</h3>
@@ -537,7 +537,7 @@ async function fetchOne(s) {
 const fallback = h => typeof h.p === 'number' ? {price: h.p, prev: h.p, cur: '', live: false, src: 'demo'} : null;
 
 const INDEX = [
-  {s: '^GSPC', n: 'S&P 500'}, {s: 'EFA', n: 'International stocks (MSCI EAFE fund)'},
+  {s: '^GSPC', n: 'S&P 500'}, {s: 'BTC-USD', n: 'Bitcoin', whole: true}, {s: 'EFA', n: 'International stocks (MSCI EAFE fund)'},
   {s: '^TNX', n: '10-year Treasury yield'}, {s: 'DGS2', n: '2-year Treasury yield', fred: true}, {s: 'FZCXX', n: 'Fidelity Government money market (FZCXX)', mm: true}
 ];
 
@@ -819,12 +819,13 @@ function renderIndices() {
     card.className = 'rounded-lg border border-slate-800 bg-[#151b22] p-4';
     card.innerHTML = '<div class="text-xs text-slate-400"></div><div class="num text-xl font-medium text-white mt-1"></div>';
     card.children[0].textContent = ix.n;
-    card.children[1].textContent = k ? (yld ? k.price.toFixed(2) + '%' : money(k.price, ix.s.startsWith('^') ? '' : k.cur)) : '—';
+    const fmt = (n, cur) => ix.whole ? '$' + Math.round(n).toLocaleString('en-US') : money(n, cur);
+    card.children[1].textContent = k ? (yld ? k.price.toFixed(2) + '%' : fmt(k.price, ix.s.startsWith('^') ? '' : k.cur)) : '—';
     card.appendChild(statRow('Day', day === null ? '—' : (yld ? bpText(day) : pct(day)), day === null ? '' : tone(day)));
     card.appendChild(statRow('Year', yr === null ? '—' : (yld ? bpText(yr) : pct(yr)), yr === null ? '' : tone(yr)));
     const hi = Math.max(k && k.hi ? k.hi : 0, y && y.hi ? y.hi : 0, lastPx || 0) || null;
     let hiText = '—';
-    if (hi) hiText = yld ? hi.toFixed(2) + '%' : money(hi, ix.s.startsWith('^') ? '' : (k ? k.cur : 'USD')) + (lastPx ? ' (' + pct((lastPx / hi - 1) * 100) + ')' : '');
+    if (hi) hiText = yld ? hi.toFixed(2) + '%' : fmt(hi, ix.s.startsWith('^') ? '' : (k ? k.cur : 'USD')) + (lastPx ? ' (' + pct((lastPx / hi - 1) * 100) + ')' : '');
     card.appendChild(statRow('52-wk high', hiText, 'text-slate-300'));
     box.appendChild(card);
   });
