@@ -2390,7 +2390,7 @@ async function reitShow() {
   if (!reitPage) { try { reitPage = await (await fetch('reits.json?v=' + Date.now())).json(); } catch (e) { reitPage = {}; } reitRender(); }
   if (reitBusy || Object.keys(reitQ).length) { reitLoadCmp(); return; }
   reitBusy = true;
-  const syms = REIT_CARDS.map(c => c.s).concat(['^TNX'], ((reitPage || {}).reits || []).map(r => r.s));
+  const syms = [...new Set(REIT_CARDS.map(c => c.s).concat(['^TNX'], ((reitPage || {}).reits || []).map(r => r.s), ((reitPage || {}).watch || []).map(r => r.s)))];
   reitQ = await reitQuotes(syms);
   reitBusy = false; reitRender();
   reitLoadCmp();
@@ -2552,6 +2552,32 @@ function reitBars(box) {
   });
   box.appendChild(svg);
 }
+function reitWatch(box, w) {
+  const k = reitQ[w.s] || null, mine = (typeof list !== 'undefined' ? list : []).find(h => h.s === w.s);
+  const card = el('div', 'rounded-lg border border-slate-800 bg-[#151b22] p-5 mb-5');
+  const hd = el('div', 'flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3');
+  const a = el('a', 'text-xl font-semibold text-sky-400 hover:underline', w.s); a.href = '#charts/' + w.s; hd.appendChild(a);
+  hd.appendChild(el('span', 'text-lg text-white', w.n));
+  hd.appendChild(el('span', 'text-sm text-slate-400', w.sec));
+  card.appendChild(hd);
+  const stats = el('div', 'flex flex-wrap gap-x-6 gap-y-1 text-sm mb-4');
+  const st = (lab, val, cls) => { const d = el('div'); d.appendChild(el('span', 'text-slate-500', lab + ' ')); d.appendChild(el('span', 'num ' + (cls || 'text-white'), val)); stats.appendChild(d); };
+  st('Price', k ? '$' + k.price.toFixed(2) : '—');
+  if (k && k.hi) { const off = (k.price / Math.max(k.hi, k.price) - 1) * 100; st('Off 52-wk high', pct(off), off <= -20 ? 'text-red-400' : off <= -10 ? 'text-amber-400' : 'text-white'); }
+  const dy = k && nz(k.dr) !== null ? k.dr / k.price * 100 : k && nz(k.dy) !== null ? k.dy : null;
+  st('Dividend yield', dy === null ? '—' : dy.toFixed(2) + '%');
+  if (mine && mine.t) st('Your target', '$' + mine.t + (k ? ' (' + Math.round(k.price / mine.t * 100) + '% of target)' : ''));
+  card.appendChild(stats);
+  card.appendChild(el('div', 'text-sm font-medium text-white mb-1', 'What it owns'));
+  card.appendChild(el('p', 'text-sm text-slate-300 mb-4', w.holds));
+  const pc = el('div', 'grid md:grid-cols-2 gap-4 mb-4');
+  [['Pros', w.pros, 'text-emerald-400'], ['Cons', w.cons, 'text-red-400']].forEach(([t, arr, c]) => { const d = el('div'); d.appendChild(el('div', 'text-sm font-medium mb-1 ' + c, t)); const u = el('ul', 'list-disc pl-5 space-y-1 text-sm text-slate-300'); arr.forEach(x => u.appendChild(el('li', '', x))); d.appendChild(u); pc.appendChild(d); });
+  card.appendChild(pc);
+  card.appendChild(el('div', 'text-sm font-medium text-white mb-2', 'Financial history'));
+  card.appendChild(dTable(w.hist.head, w.hist.rows, {wrap: true}));
+  const u = el('ul', 'list-disc pl-5 space-y-1 text-sm text-slate-300'); w.events.forEach(x => u.appendChild(el('li', '', x))); card.appendChild(u);
+  box.appendChild(card);
+}
 function reitRender() {
   const body = $('reitBody'); if (!body) return;
   body.textContent = '';
@@ -2571,6 +2597,7 @@ function reitRender() {
   const st = wSection('20 high-quality REITs'); reitTable(st);
   st.appendChild(el('div', 'text-xs text-slate-500', 'FFO is each company’s 2026 guidance midpoint from its Q3 report, using the measure it guides to (shown under the figure). Price, 52-week high and dividend are live from Yahoo Finance.'));
   body.appendChild(st);
+  if (P.watch) { const sw = wSection('REITs on your watchlist'); P.watch.forEach(w => reitWatch(sw, w)); body.appendChild(sw); }
   const ss = wSection('How REITs are doing');
   const ul = el('ul', 'list-disc pl-5 space-y-2 text-sm text-slate-300'); P.state.forEach(x => ul.appendChild(el('li', '', x))); ss.appendChild(ul);
   ss.appendChild(el('div', 'rounded-lg border border-slate-700 p-4 mt-4 text-sm text-slate-200', P.selloff));

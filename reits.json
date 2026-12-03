@@ -327,6 +327,38 @@
     [
       "Bisnow: Multifamily REITs expect NOI shrinkage in 2026",
       "https://www.bisnow.com/news/national/multifamily/multifamily-reits-expect-noi-shrinkage-2026-cling-demand-recovery-hopes-133147"
+    ],
+    [
+      "VICI Q3 2026 results",
+      "https://www.sec.gov/Archives/edgar/data/0001705696/000170569626000119/viciq32026earningsrelease.htm"
+    ],
+    [
+      "VICI 10-Q (tenant concentration)",
+      "https://www.sec.gov/Archives/edgar/data/0001705696/000170569626000069/vici-20260331.htm"
+    ],
+    [
+      "casino.org: VICI downgrade on Caesars regional lease",
+      "https://casino.org/news/vici-hit-with-downgrade-on-caesars-regional-casino-concerns/"
+    ],
+    [
+      "Nevada Independent: Caesars to be acquired by Fertitta",
+      "https://thenevadaindependent.com/es/article/caesars-to-be-acquired-by-fertitta-entertainment-in-a-17-6b-transaction"
+    ],
+    [
+      "FCPT Q3 2026 results",
+      "https://www.earningswhispers.com/article/FCPT/2610288461"
+    ],
+    [
+      "FCPT Q4 2025 earnings call",
+      "https://www.fool.com/earnings/call-transcripts/2026/02/12/four-corners-fcpt-earnings-call-transcript/"
+    ],
+    [
+      "Rayonier Q3 2026 results",
+      "https://www.sec.gov/Archives/edgar/data/0000052827/000005282726000102/exhibit9913q2026.htm"
+    ],
+    [
+      "Rayonier and PotlatchDeltic close merger",
+      "https://www.woodworkingnetwork.com/news/woodworking-industry-news/rayonier-and-potlatchdeltic-close-82b-merger"
     ]
   ],
   "mreit": [
@@ -335,5 +367,203 @@
     "They use heavy leverage, often several dollars of borrowing for every dollar of equity, which is why their dividend yields run so high (16.59% for the FTSE Nareit Mortgage REITs Index at the end of October 2026, against 3.77% for equity REITs).",
     "Results depend on interest rates, the shape of the yield curve and borrower defaults rather than rents and occupancy. Book value per share, not FFO, is the main valuation measure, and dividend cuts are common.",
     "They are not in the top 20 on this page. The FTSE Nareit All Equity REITs Index and the REIT funds shown above leave them out."
+  ],
+  "watch": [
+    {
+      "s": "VICI",
+      "n": "VICI Properties",
+      "sec": "Casinos / experiential",
+      "holds": "Land and buildings under casinos, leased on very long triple-net terms (tenants pay taxes, insurance and upkeep). Spun out of Caesars in 2017. Owns the real estate of 18 Caesars casinos including Caesars Palace, plus MGM properties; Las Vegas Strip assets bring in about 49% of lease revenue. In Q1 2026, MGM leases were 38% of lease revenue and Caesars 36%. Also lends to casino and experiential projects (a $450M loan on One Beverly Hills, $510M of loans for a casino under construction in California) and bought seven Nevada casinos from Golden Entertainment for $1.16B.",
+      "pros": [
+        "Dividend raised for the ninth straight year (now $0.46 a quarter, $1.84 a year).",
+        "AFFO per share grows steadily, about 5% a year, and 2026 guidance was raised three times to $2.47–$2.48.",
+        "Investment-grade credit: Moody's upgraded it to Baa3 in late 2024.",
+        "Board authorized up to $2.0B of share buybacks in Q3 2026, a first for the company.",
+        "Casino buildings are hard to replace and leases run for decades, so revenue is very predictable."
+      ],
+      "cons": [
+        "Two tenants pay almost three-quarters of the rent (MGM and Caesars).",
+        "Caesars' regional casino lease is the big worry: analysts put its rent coverage near 1x, meaning casino profits barely cover rent, and a rent cut is possible.",
+        "Fertitta Entertainment agreed in May 2026 to take Caesars private for $17.6B including $11.9B of assumed debt, which adds uncertainty about the leases.",
+        "Q3 2026 net income fell 55% on a $458M non-cash credit-loss charge tied to Caesars.",
+        "A growing loan book makes it more of a lender than a pure landlord, and share issuance for deals slows per-share growth."
+      ],
+      "hist": {
+        "head": [
+          "",
+          "2023",
+          "2024",
+          "2025",
+          "2026 guide"
+        ],
+        "rows": [
+          [
+            "AFFO / share",
+            "$2.15",
+            "$2.26",
+            "$2.38",
+            "$2.47–2.48"
+          ],
+          [
+            "AFFO growth",
+            "",
+            "+5.1%",
+            "+5.1%",
+            "~+4%"
+          ],
+          [
+            "Revenue",
+            "",
+            "",
+            "$4.0B",
+            "~$4.2B (Q1–Q3 $3.14B)"
+          ],
+          [
+            "Quarterly dividend (end of year)",
+            "$0.415",
+            "$0.4325",
+            "$0.45",
+            "$0.46"
+          ]
+        ]
+      },
+      "events": [
+        "2017: spun out of Caesars Entertainment.",
+        "2022: bought MGM Growth Properties, adding MGM as a second major tenant.",
+        "2024: upgraded to investment grade by Moody's.",
+        "2026: Caesars agreed to be acquired by Fertitta; Q3 credit-loss charge; first buyback authorization."
+      ]
+    },
+    {
+      "s": "FCPT",
+      "n": "Four Corners Property Trust",
+      "sec": "Net lease (restaurants, retail, medical)",
+      "holds": "Over 1,200 small single-tenant properties in 47 states on long net leases. Spun off from Darden Restaurants in 2015 with a portfolio of Olive Garden and LongHorn Steakhouse buildings, it has since added Chili's, auto service, medical retail and veterinary clinics, including a $268M veterinary portfolio in Q3 2026. Darden is now about 41% of rent. Occupancy is about 99.6% with a weighted lease term of 6.7 years; annual cash rent is about $293M.",
+      "pros": [
+        "Tenants earn far more than their rent: rent coverage above 5x (about 6x at Darden properties).",
+        "No bad-debt expense in 2025 and 99.7% rent collection.",
+        "Renewed every Olive Garden and LongHorn lease due in 2027, without concessions.",
+        "Moderate leverage: net debt about 4.9x EBITDA at end of 2025, fixed-charge coverage 4.0x.",
+        "Switched to monthly dividends in August 2026 and raised the payout 3.5% ($1.518 a year).",
+        "Authorized its first share buyback ($100M), saying its own stock is a better deal than buying property."
+      ],
+      "cons": [
+        "Still concentrated: Olive Garden, LongHorn and Chili's made up about half of rent in early 2026.",
+        "Slow growth: AFFO per share rises about 3% a year.",
+        "Record Q3 2026 buying was funded entirely with debt; acquisitions are now paused.",
+        "Share count keeps rising (diluted shares about 110M, up from 104M a year earlier).",
+        "Casual dining is sensitive to a weak consumer."
+      ],
+      "hist": {
+        "head": [
+          "",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "rows": [
+          [
+            "Revenue",
+            "$199M",
+            "$223M",
+            "$251M",
+            "$268M",
+            "$294M"
+          ],
+          [
+            "AFFO / share",
+            "",
+            "$1.64",
+            "$1.67",
+            "$1.73",
+            "$1.78"
+          ],
+          [
+            "Dividends / share",
+            "$1.29",
+            "$1.34",
+            "$1.37",
+            "$1.39",
+            "$1.43"
+          ],
+          [
+            "Total debt",
+            "$891M",
+            "$1,001M",
+            "$1,120M",
+            "$1,142M",
+            "$1,215M"
+          ]
+        ]
+      },
+      "events": [
+        "2015: spun off from Darden Restaurants.",
+        "2023–2026: diversified away from Darden with auto service, medical and veterinary properties.",
+        "2026: monthly dividend, record acquisitions in Q3, then a pause and first buyback."
+      ]
+    },
+    {
+      "s": "RYN",
+      "n": "Rayonier",
+      "sec": "Timberland / land",
+      "holds": "Over 4 million acres of timberland across 11 states in the US South and Northwest after merging with PotlatchDeltic on Jan 30, 2026 ($8.2B all-stock merger of equals; it kept the Rayonier name and RYN ticker). Also runs six sawmills and a plywood mill, develops residential and commercial land, and sells rural land. Sold its New Zealand timber joint-venture stake in 2025.",
+      "pros": [
+        "Hard assets that grow on their own and tend to hold value against inflation.",
+        "Land sales for development are worth more than timber: real estate earnings of $48.5M in Q3 beat guidance, and full-year real estate EBITDA is expected at the top of $180M–$200M.",
+        "Merger savings already above $20M a year, toward a $40M target.",
+        "Bought back $163M of stock in 2026 at around $21.",
+        "Kept its investment-grade rating; timber REITs traded at some of the steepest discounts to NAV in early 2026 (sector median about 30%)."
+      ],
+      "cons": [
+        "Results swing with lumber and housing: Q4 lumber prices running about 6% below Q3, and Southern pulpwood prices fell 15% year over year in Q3.",
+        "Pro forma earnings per share fell to $0.13 in Q3 from $0.32, because the merger added many shares.",
+        "Debt of $1.86B against $361M of cash; leverage has risen.",
+        "Quarterly dividend trimmed to $0.26 from $0.2725 to offset shares issued in the 2025 special dividend.",
+        "Timber was among the worst REIT sectors in 2026."
+      ],
+      "hist": {
+        "head": [
+          "",
+          "Q4 2024",
+          "2025",
+          "Q1 2026",
+          "Q2 2026",
+          "Q3 2026"
+        ],
+        "rows": [
+          [
+            "Adjusted EBITDA",
+            "",
+            "$215–235M (full-year guide, before merger)",
+            "~$94M",
+            "$123.7M",
+            "$144.6M"
+          ],
+          [
+            "Quarterly dividend",
+            "$0.285",
+            "$0.2725",
+            "$0.26",
+            "$0.26",
+            "$0.26"
+          ],
+          [
+            "Special dividend",
+            "",
+            "$1.40 (cash and stock, from NZ sale)",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "events": [
+        "2025: sold its New Zealand joint-venture stake; paid a $1.40 special dividend.",
+        "Jan 30, 2026: merger with PotlatchDeltic closed; kept the Rayonier name.",
+        "2026: $163M of buybacks; Q3 adjusted EBITDA $144.6M, up from $114.3M."
+      ]
+    }
   ]
 }
