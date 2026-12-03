@@ -2575,6 +2575,7 @@ function reitRender() {
   const ul = el('ul', 'list-disc pl-5 space-y-2 text-sm text-slate-300'); P.state.forEach(x => ul.appendChild(el('li', '', x))); ss.appendChild(ul);
   ss.appendChild(el('div', 'rounded-lg border border-slate-700 p-4 mt-4 text-sm text-slate-200', P.selloff));
   body.appendChild(ss);
+  if (P.mreit) { const sq = wSection('What are mortgage REITs?'); const uq = el('ul', 'list-disc pl-5 space-y-2 text-sm text-slate-300'); P.mreit.forEach(x => uq.appendChild(el('li', '', x))); sq.appendChild(uq); body.appendChild(sq); }
   const si = wSection('Benchmark index');
   const ic = el('div', 'rounded-lg border border-slate-800 p-4 text-sm');
   ic.appendChild(el('div', 'text-white font-medium mb-1', P.index.name));
