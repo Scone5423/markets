@@ -389,6 +389,7 @@ const DEFAULTS = [
 ['AGO','Assured Guaranty',45,73.45,'Tim Travis'],
 ['ADSK','Autodesk',200,261.72,''],
 ['BRK-B','Berkshire Hathaway Class B',null,570.89,'Semper'],
+['BTC-USD','Bitcoin',17000,null,''],
 ['OWL','Blue Owl Capital',8.75,9.82,'Tim Travis'],
 ['BF-A','Brown-Forman Class A',25,31.47,''],
 ['BLDR','Builders FirstSource',null,62.54,'Semper'],
@@ -453,7 +454,7 @@ let list = load();
 (function () {
   try {
     const seen = JSON.parse(localStorage.getItem(KEY + '.added') || '[]');
-    ['ANT'].forEach(sym => {
+    ['ANT','BTC-USD'].forEach(sym => {
       if (seen.indexOf(sym) < 0) { if (!list.some(x => x.s === sym)) list.push({...DEFAULTS.find(d => d.s === sym)}); seen.push(sym); }
     });
     localStorage.setItem(KEY + '.added', JSON.stringify(seen)); save();
