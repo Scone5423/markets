@@ -849,6 +849,96 @@ async function finishScreen(res, params) {
 }
 
 
+// ---- REIT screen (REITs page) -------------------------------------------------
+// Universe: iShares Core US REIT ETF (USRT) holdings, which track the FTSE Nareit Equity REITs index
+// (property-owning REITs, no mortgage REITs). Fallback: Yahoo's US Real Estate sector.
+const USRT_CSV = 'https://www.ishares.com/us/products/239544/ishares-core-us-reit-etf/1467271812596.ajax?fileType=csv&fileName=USRT_holdings&dataType=fund';
+function csvSplit(line) {
+  const out = []; let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) { if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur);
+  return out.map(s => s.trim());
+}
+async function getReitList() {
+  return cached('reitlist', 86400000, async () => {
+    let rows = [], src = 'USRT';
+    try {
+      const r = await fetch(USRT_CSV, { headers: { 'User-Agent': BROWSER_UA, Accept: 'text/csv,*/*' } });
+      if (r.ok) {
+        const lines = (await r.text()).split(/\r?\n/);
+        const hi = lines.findIndex(l => /^"?Ticker"?,/i.test(l));
+        if (hi >= 0) {
+          const head = csvSplit(lines[hi]).map(h => h.toLowerCase());
+          const ti = head.indexOf('ticker'), ni = head.indexOf('name'), ai = head.indexOf('asset class');
+          for (const l of lines.slice(hi + 1)) {
+            const c = csvSplit(l);
+            if (c.length < 3) continue;
+            if (ai >= 0 && !/equity/i.test(c[ai] || '')) continue;
+            const s = normSym(c[ti]);
+            if (/^[A-Z][A-Z0-9\-]{0,5}$/.test(s)) rows.push({ s, n: c[ni] || '' });
+          }
+        }
+      }
+    } catch (e) {}
+    if (rows.length < 60) {
+      src = 'Yahoo Real Estate sector'; rows = [];
+      const ops = [{ operator: 'EQ', operands: ['region', 'us'] }, { operator: 'EQ', operands: ['sector', 'Real Estate'] }, { operator: 'GT', operands: ['intradaymarketcap', 500000000] }];
+      for (let off = 0; off < 500; off += 250) {
+        const pg = await screenPage(ops, 'intradaymarketcap', 'DESC', 250, off);
+        pg.quotes.forEach(q => rows.push({ s: q.symbol, n: q.shortName || q.longName || '' }));
+        if (pg.quotes.length < 250) break;
+      }
+    }
+    const seen = new Set();
+    rows = rows.filter(r => !seen.has(r.s) && seen.add(r.s));
+    return { src, rows };
+  });
+}
+const rawOf = v => (v && typeof v === 'object' ? (typeof v.raw === 'number' ? v.raw : null) : (typeof v === 'number' ? v : null));
+async function reitStats(sym) {
+  return cached('reit:' + sym, 21600000, async () => {
+    const s = await getSession();
+    const now = Math.floor(Date.now() / 1000);
+    const A = ['NetIncomeCommonStockholders', 'ReconciledDepreciation', 'GainOnSaleOfPPE', 'ImpairmentOfCapitalAssets', 'DilutedAverageShares', 'EBITDA', 'TotalDebt', 'CashAndCashEquivalents', 'OperatingCashFlow', 'TotalRevenue'];
+    const T = ['NetIncomeCommonStockholders', 'ReconciledDepreciation', 'GainOnSaleOfPPE', 'ImpairmentOfCapitalAssets', 'DilutedAverageShares', 'EBITDA', 'OperatingCashFlow', 'TotalRevenue'];
+    const types = A.map(t => 'annual' + t).concat(T.map(t => 'trailing' + t));
+    const [qs, ts, ch] = await Promise.all([
+      fetch('https://query1.finance.yahoo.com/v10/finance/quoteSummary/' + encodeURIComponent(sym) + '?modules=assetProfile,price,summaryDetail&crumb=' + encodeURIComponent(s.crumb), { headers: { 'User-Agent': UA, Cookie: s.cookie } }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/' + encodeURIComponent(sym) + '?type=' + types.join(',') + '&merge=false&padTimeSeries=false&period1=' + (now - 8 * 366 * 86400) + '&period2=' + (now + 86400), { headers: { 'User-Agent': UA } }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1mo&range=10y&events=div', { headers: { 'User-Agent': UA } }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+    const q = ((qs && qs.quoteSummary && qs.quoteSummary.result) || [])[0] || {};
+    const ap = q.assetProfile || {}, pr = q.price || {}, sd = q.summaryDetail || {};
+    // Fundamentals: { annual: {Type: [{d, v}]}, trailing: {Type: v} }
+    const ann = {}, ttm = {};
+    for (const it of ((ts && ts.timeseries) || {}).result || []) {
+      const type = it.meta && it.meta.type && it.meta.type[0];
+      const rows = type && it[type]; if (!rows) continue;
+      const pts = rows.filter(r => r && r.reportedValue && typeof r.reportedValue.raw === 'number' && r.asOfDate).map(r => ({ d: r.asOfDate, v: r.reportedValue.raw })).sort((a, b) => (a.d < b.d ? -1 : 1));
+      if (!pts.length) continue;
+      if (type.startsWith('annual')) ann[type.slice(6)] = pts;
+      else if (type.startsWith('trailing')) ttm[type.slice(8)] = pts[pts.length - 1].v;
+    }
+    // Monthly closes and dividends.
+    const cr = ((ch && ch.chart && ch.chart.result) || [])[0] || {};
+    const tsd = cr.timestamp || [], cl = ((((cr.indicators || {}).quote) || [])[0] || {}).close || [];
+    const monthly = tsd.map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), cl[i]]).filter(p => typeof p[1] === 'number');
+    const divs = Object.values(((cr.events || {}).dividends) || {}).map(d => [new Date(d.date * 1000).toISOString().slice(0, 10), d.amount]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    return {
+      s: sym, n: pr.longName || pr.shortName || '', ind: ap.industry || '', qt: pr.quoteType || '',
+      p: rawOf(pr.regularMarketPrice), mc: rawOf(pr.marketCap), hi: rawOf(sd.fiftyTwoWeekHigh), lo: rawOf(sd.fiftyTwoWeekLow),
+      dr: rawOf(sd.dividendRate), tdr: rawOf(sd.trailingAnnualDividendRate),
+      ann, ttm, monthly, divs
+    };
+  });
+}
+
 // ---- Stock splits -----------------------------------------------------------
 // Filings report share counts and per-share figures on the basis in force when they were filed, and
 // later filings restate only a few years back. To put every year on today's basis, each fact filed
@@ -1520,6 +1610,19 @@ export default {
     if (url.searchParams.get('mortgage')) {
       const m = await fetchMortgage().catch(() => ({}));
       return new Response(JSON.stringify(m), { headers });
+    }
+
+    // REIT screen (REITs page): the member list, then stats for up to 12 symbols per call
+    // (3 Yahoo requests each, to stay under the free plan's 50 outgoing requests per call).
+    if (url.searchParams.get('reitlist')) {
+      const d = await getReitList().catch(e => ({ error: String(e.message || e) }));
+      return new Response(JSON.stringify(d), { headers: { ...headers, 'cache-control': 'public, max-age=3600' } });
+    }
+    if (url.searchParams.get('reitscreen')) {
+      const syms = url.searchParams.get('reitscreen').split(',').map(x => x.trim().toUpperCase()).filter(x => /^[A-Z0-9.\-]{1,10}$/.test(x)).slice(0, 12);
+      const out = {};
+      await Promise.all(syms.map(async sym => { try { out[sym] = await reitStats(sym); } catch (e) { out[sym] = { s: sym, error: String(e.message || e) }; } }));
+      return new Response(JSON.stringify(out), { headers: { ...headers, 'cache-control': 'public, max-age=3600' } });
     }
 
     // Biggest winners and losers across the US market (Home page).
