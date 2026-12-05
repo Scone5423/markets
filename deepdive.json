@@ -241,5 +241,32 @@
    }
   ],
   "arPeriod": "2025-12-27"
+ },
+ "BFAM": {
+  "name": "Bright Horizons Family Solutions",
+  "sbc": [
+   "Plan: the 2012 Omnibus Long-Term Incentive Plan (amended and restated), up to 7.4M shares; about 1.0M shares were available for grant at Dec 31, 2025.",
+   "Awards: stock options (10-year term, 3- or 5-year service period, vesting in stages), RSUs (employees generally within three years; director RSUs vest on grant and are issued at the earlier of leaving the board or five years), PSUs (performance conditions generally measured over three years) and restricted stock (none outstanding at year end 2025).",
+   "Expense 2025 / 2024 / 2023: $30.6M / $33.6M / $28.8M, with a deferred tax benefit of $5.6M / $6.3M / $5.6M.",
+   "Unrecognized cost at Dec 31, 2025: $31.2M, over about two years.",
+   "2025 grants: 45K options (exercise price $130.21, fair value $58.93), 232K RSUs ($125.78) and 25K PSUs ($128.34). Options outstanding: 1.24M at a weighted $136.88, 2.3 years remaining.",
+   "Repurchases (cost divided by shares, my calculation): 2.1M shares for $225.4M in 2025 (about $107), 0.8M for $84.6M in 2024 (about $106), none in 2023. A $500M program effective June 3, 2025 replaced the prior $400M one; $329.4M remained at Dec 31, 2025."
+  ],
+  "src": "Form 10-K for the year ended Dec 31, 2025",
+  "ir": "https://investors.brighthorizons.com"
+ },
+ "FIGS": {
+  "name": "FIGS",
+  "sbc": [
+   "Plans: the 2021 Equity Incentive Plan and 2021 ESPP (the 2016 plan was terminated at the May 2021 IPO, but its awards remain). Available at Dec 31, 2025: 6.2M shares under the 2021 Plan and 3.0M under the ESPP. Evergreen: each Jan 1 through 2031 the 2021 Plan grows by up to 5% of Class A plus Class B shares outstanding, and the ESPP by up to 1%.",
+   "Awards: stock options (10-year term) and RSUs (generally vest ratably over four years). ESPP buys at 85% of the lower of the price at the start of the offering or the end of the purchase period.",
+   "Expense 2025 / 2024 / 2023: $26.9M / $42.7M / $45.8M, all in G&A.",
+   "Unrecognized cost at Dec 31, 2025: $38.5M on RSUs (2.6 years) and $3.7M on options (2.7 years).",
+   "2025 grants: 5.44M options (exercise price $6.21, fair value $0.77) and 4.43M RSUs ($5.57). Options outstanding: 37.8M at a weighted $4.09 (33.3M exercisable at $3.76), 4.3 years remaining.",
+   "Repurchases: a $50M Class A program from Aug 2024 was raised to $100M on Feb 27, 2025 (no expiration). 2025: 567,607 shares for about $2.7M (about $4.76 a share, my calculation). About $52.0M remained at Dec 31, 2025. No purchases in Q4 2025.",
+   "Share classes: 158.1M Class A and 8.3M Class B shares outstanding at Feb 13, 2026."
+  ],
+  "src": "Form 10-K for the year ended Dec 31, 2025",
+  "ir": "https://ir.wearfigs.com"
  }
 }
