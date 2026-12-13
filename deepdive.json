@@ -268,5 +268,20 @@
   ],
   "src": "Form 10-K for the year ended Dec 31, 2025",
   "ir": "https://ir.wearfigs.com"
+ },
+ "RYN": {
+  "name": "Rayonier",
+  "sbc": [
+   "Plan: the 2023 Rayonier Incentive Stock Plan (approved May 18, 2023), up to 3.0M shares; about 1.6M were available for grant at Dec 31, 2025. Shares from forfeited, cancelled or tax-withheld awards can be reused.",
+   "Awards: RSUs (generally vest evenly over four years, with dividend equivalents), PSUs (vest after three years, payout based on total shareholder return against a peer group) and restricted stock for directors (vests immediately, with holding requirements).",
+   "Expense 2025 / 2024 / 2023: $11.0M / $14.2M / $14.0M, with a tax benefit of $0.5M / $0.7M / $0.7M.",
+   "Unrecognized cost at Dec 31, 2025: $6.9M on RSUs (2.4 years) and $5.1M on PSUs (1.7 years).",
+   "2025 grants: 246,662 RSUs (fair value $27.56), 186,462 PSUs ($33.00) and 44,924 director restricted shares ($24.21).",
+   "Repurchases (cost divided by shares, my calculation): 2.9M shares for $70.5M in 2025 (about $24.29), 0.49M for $14.7M in 2024 (about $30.10), none under a program in 2023. The current $300M program was authorized in December 2024 with no time limit. After the merger, about $163M more was bought back in 2026 through Q3 at around $21.",
+   "Share issuance: special dividends were paid partly in stock: $1.80 a share paid Jan 30, 2025 and $1.40 paid Dec 12, 2025. 15.1M shares (valued at $362M) were issued for them in 2025.",
+   "Merger: the all-stock merger with PotlatchDeltic closed Jan 30, 2026 and issued about 140.9M Rayonier shares; 302.3M shares were outstanding at Feb 13, 2026. Expect a large jump in the 2026 share count."
+  ],
+  "src": "Form 10-K for the year ended Dec 31, 2025; Q3 2026 results",
+  "ir": "https://ir.rayonier.com"
  }
 }
