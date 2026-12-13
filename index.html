@@ -558,7 +558,7 @@ async function fetchOne(s) {
 const fallback = h => typeof h.p === 'number' ? {price: h.p, prev: h.p, cur: '', live: false, src: 'demo'} : null;
 
 const INDEX = [
-  {s: '^GSPC', n: 'S&P 500'}, {s: 'BTC-USD', n: 'Bitcoin', whole: true}, {s: 'EFA', n: 'International stocks (MSCI EAFE fund)'},
+  {s: '^GSPC', n: 'S&P 500'}, {s: 'BTC-USD', n: 'Bitcoin', whole: true}, {s: 'GC=F', n: 'Gold (per oz)', whole: true}, {s: 'EFA', n: 'International stocks (MSCI EAFE fund)'},
   {s: '^TNX', n: '10-year Treasury yield'}, {s: 'DGS2', n: '2-year Treasury yield', fred: true}, {s: 'FZCXX', n: 'Fidelity Government money market (FZCXX)', mm: true}
 ];
 
