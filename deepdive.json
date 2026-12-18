@@ -319,7 +319,8 @@
    },
    "buyQ": {
     "2025-08-29": {
-     "shares": 8000000
+     "shares": 8000000,
+     "price": 364.19
     },
     "2025-11-28": {
      "shares": 7200000
@@ -334,6 +335,9 @@
      "shares": 9500000
     }
    }
-  }
+  },
+  "buy": [
+   "Aug 2025 quarter: 2.4M of the 8.0M shares came from an accelerated buyback paid for in earlier quarters, so the average price shown covers only the 5.6M bought on the open market. Average prices in other quarters through May 2025 are also skewed by the timing of accelerated buybacks; the fiscal-year figures are more reliable."
+  ]
  }
 }
