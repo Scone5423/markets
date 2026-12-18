@@ -283,5 +283,19 @@
   ],
   "src": "Form 10-K for the year ended Dec 31, 2025; Q3 2026 results",
   "ir": "https://ir.rayonier.com"
+ },
+ "ADBE": {
+  "name": "Adobe",
+  "sbc": [
+   "Plans: the 2019 Equity Incentive Plan (32.8M shares available for RSU grants at Nov 28, 2025) and the 2020 Employee Stock Purchase Plan (7.4M shares available).",
+   "Awards: RSUs (generally vest over four years), performance shares (vest after three years; half on revenue metrics, half on total shareholder return against peers; payout 0-200% of target) and an ESPP (24-month offerings, 85% of the lower of the offering-start or purchase-date price).",
+   "Expense FY2025 / FY2024 / FY2023: $1.94B / $1.83B / $1.72B, with a tax benefit of $262M / $372M / $299M. By line FY2025: R&D $1,010M, sales and marketing $557M, G&A $253M, cost of revenue $122M.",
+   "Unrecognized cost at Nov 28, 2025: $3.24B, over a weighted 2.19 years.",
+   "FY2025 RSU activity: 7.0M unvested at the start ($473.28), 5.2M granted ($407.67), 3.6M vested ($461.67), 0.7M forfeited, 7.9M unvested at year end ($436.52). Performance shares: 0.3M granted ($448.63), 0.6M outstanding at year end. ESPP: 1.1M shares bought at an average $321.93.",
+   "Repurchases (cost divided by shares, my calculation): 30.8M shares for $11.3B in FY2025 (about $366), 17.5M for $9.5B in FY2024 (about $543), 11.5M for $4.4B in FY2023 (about $383). In the first nine months of FY2026, 26.1M for $6.8B (about $261).",
+   "Buyback authority: the March 2024 $25B program was fully used during FY2026. A new $25B program was approved in April 2026 and runs through April 30, 2030; $24.55B remained at Aug 28, 2026."
+  ],
+  "src": "Form 10-K for the fiscal year ended Nov 28, 2025; Form 10-Q for the quarter ended Aug 28, 2026",
+  "ir": "https://www.adobe.com/investor-relations.html"
  }
 }
