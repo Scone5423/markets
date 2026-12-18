@@ -2901,10 +2901,24 @@ function deepLinks(st, d) {
   grp('Last ' + docs.quarterly.length + ' quarterly reports (10-Q)', docs.quarterly, x => 'Quarter ended ' + (x.period || '?'));
   return s;
 }
+// Figures checked by hand against the filings ("fix" in deepdive.json) replace ones the SEC tags get wrong or leave out.
+function deepFix(d, fix) {
+  if (!d || !fix) return d;
+  const out = Object.assign({}, d);
+  Object.keys(fix).forEach(k => {
+    out[k] = (d[k] || []).map(p => {
+      const f = fix[k][p.d]; if (!f) return p;
+      const n = Object.assign({}, p, f);
+      if (f.shares && !f.price) n.price = (n.value || n.paid) / n.shares;
+      return n;
+    });
+  });
+  return out;
+}
 function deepRender(sym) {
   const body = $('deepBody'); body.textContent = '';
   const st = (deepStatic || {})[sym] || {};
-  const d = deepData[sym];
+  const d = deepFix(deepData[sym], st.fix);
   const hd = el('div', 'flex flex-wrap items-baseline gap-x-3 mb-4');
   hd.appendChild(el('span', 'text-lg text-white', sym + (st.name ? ' · ' + st.name : '')));
   const pq = deepPrice[sym];

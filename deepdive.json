@@ -296,6 +296,44 @@
    "Buyback authority: the March 2024 $25B program was fully used during FY2026. A new $25B program was approved in April 2026 and runs through April 30, 2030; $24.55B remained at Aug 28, 2026."
   ],
   "src": "Form 10-K for the fiscal year ended Nov 28, 2025; Form 10-Q for the quarter ended Aug 28, 2026",
-  "ir": "https://www.adobe.com/investor-relations.html"
+  "ir": "https://www.adobe.com/investor-relations.html",
+  "fix": {
+   "annual": {
+    "2022-12-02": {
+     "debt": 4129000000
+    },
+    "2023-12-01": {
+     "debt": 3634000000
+    },
+    "2024-11-29": {
+     "debt": 5628000000
+    },
+    "2025-11-28": {
+     "debt": 6210000000
+    }
+   },
+   "buyA": {
+    "2025-11-28": {
+     "shares": 30800000
+    }
+   },
+   "buyQ": {
+    "2025-08-29": {
+     "shares": 8000000
+    },
+    "2025-11-28": {
+     "shares": 7200000
+    },
+    "2026-02-27": {
+     "shares": 8100000
+    },
+    "2026-05-29": {
+     "shares": 8500000
+    },
+    "2026-08-28": {
+     "shares": 9500000
+    }
+   }
+  }
  }
 }
